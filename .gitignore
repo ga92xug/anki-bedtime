@@ -1,2 +1,7 @@
-*pycache*
-test.py
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore

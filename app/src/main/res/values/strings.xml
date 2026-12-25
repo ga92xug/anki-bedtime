@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Anki Bedtime</string>
+    <string name="deck">Deck</string>
+    <string name="field">Field with the word</string>
+    <string name="count">Number of words</string>
+    <string name="words">Tonight\'s words</string>
+    <string name="prompt">Prompt ({words} is replaced; leave empty to send only the words)</string>
+    <string name="send">Open in Claude</string>
+    <string name="copy">Copy</string>
+    <string name="reload">Reload</string>
+    <string name="grant">Allow access to AnkiDroid</string>
+    <string name="loading">Reading AnkiDroid…</string>
+    <string name="copied">Copied</string>
+    <string name="no_words">Nothing forgotten today, due now or due tomorrow in this deck.</string>
+    <string name="need_permission">Anki Bedtime needs permission to read your cards. If no dialog appears, allow it under App info → Permissions.</string>
+    <string name="no_anki">AnkiDroid could not be found. Install AnkiDroid first, then reinstall this app.</string>
+    <string name="read_failed">Could not read AnkiDroid. Open AnkiDroid once, then try again.\n\n%1$s</string>
+    <string name="default_prompt">Write me a bedtime story in Spanish at B1 level, to be read aloud. Use all of these words and repeat each one a few times:\n\n{words}\n\nStart straight with the story, in plain text without headings, bold or translations.\n\nTheme (if empty, surprise me):\u0020</string>
+</resources>
