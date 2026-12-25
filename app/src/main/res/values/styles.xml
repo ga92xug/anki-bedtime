@@ -1,0 +1,7 @@
+<resources>
+    <!-- Always dark: this is used in bed. -->
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorAccent">@color/moon</item>
+    </style>
+</resources>

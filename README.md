@@ -1,35 +1,41 @@
-# anki-bedtime
-Create a simple bedtime story for unlearned anki cards
+# Anki Bedtime
 
+A small Android app that takes the words you are struggling with from AnkiDroid
+and hands them to the Claude app, which writes a bedtime story and reads it to you.
 
-# Setup
+No server, no API key and no laptop. The app has no internet permission. It only
+reads from AnkiDroid, and the words leave the phone only when you share them.
 
-1. Install ntfy on phone and put in ntfy topic
-2. chmod +x ./run.py
-3. Automate the creation on start of laptop
-    - This guide only works for linux for windows only god can help you
-    - ```[Unit]
-Description=Generate and send Anki story prompt
-After=graphical-session.target
-PartOf=graphical-session.target
+## Use
 
-[Service]
-WorkingDirectory=your_dir_here
+1. Open **Anki Bedtime** and tap **Open in Claude**.
+2. Add a theme at the end of the message ("something funny with Harry Potter") and send.
+3. Let Claude read the story aloud.
 
-# Add your environment variable here
-Environment="NTFY_TOPIC=your_actual_topic"
+Words are picked in this order until the chosen number is reached:
+forgotten today, still due, due tomorrow.
 
-# This line imports the necessary GUI variables
-ExecStartPre=-/usr/bin/dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+Deck, field, number of words and prompt can be changed in the app. Leave the prompt
+empty to send only the words.
 
-# Your execution command
-ExecStart=/usr/bin/python3 your_dir_here/run.py
+## Install
 
-Restart=on-failure
-RestartSec=15
+Needs Android 10 or newer, with AnkiDroid installed **first** (otherwise Android does
+not know its permission; reinstall this app if that happened).
 
-[Install]
-WantedBy=default.target```
-    - `nano ~/.config/systemd/user/ankiprompt.service`
-    - `systemctl --user enable ankiprompt.service`
-    - test with `systemd --user start ankiprompt.service`
+Open the newest run of **Build app** under the repository's Actions tab, download the
+`anki-bedtime` artifact, unzip it and open `app-release.apk`. On first start, allow
+access to AnkiDroid.
+
+Each GitHub build is signed with a new temporary key, so uninstall the old version
+before installing a new one. Only the app's settings are lost.
+
+## Develop
+
+```
+./gradlew testDebugUnitTest lintDebug assembleRelease
+```
+
+Needs JDK 17+ and the Android SDK. The app uses no libraries. AnkiDroid is read through its
+[content provider](https://github.com/ankidroid/Anki-Android/wiki/AnkiDroid-API), and
+the card searches in `Words.java` use the normal Anki search syntax.
